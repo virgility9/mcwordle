@@ -1739,6 +1739,11 @@
               guesses: guesses.map(function (g) { return g.name; }),
               over: true, won: won, recorded: true
             };
+            if (window.MCWordleLeaderboard) {
+              window.MCWordleLeaderboard.submit({
+                day: todayNum, mode: gameMode, won: won, guesses: guesses.length
+              });
+            }
           }
         }
         showEnd(won);
@@ -1985,5 +1990,6 @@
       loadGame(todayNum);
       setInterval(tickCountdown, 1000);
     </script>
+      <script type="module" src="leaderboard.js"></script>
   </body>
 </html>
