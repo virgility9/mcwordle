@@ -21,9 +21,9 @@ reveals the character's portrait.
 
 ## Run it locally
 
-It's a plain static site — no build step, no dependencies. Everything,
-including all 263 character portraits and the hero image, is inlined into
-`index.html` as base64 data URIs, so the whole game is a single file.
+It's a plain static site — no build step, no dependencies. The 263 character
+portraits are base64 data URIs split across `img/img-*.js` chunk files that
+`index.html` loads.
 
 ```bash
 git clone <this repo>
@@ -32,7 +32,8 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Or just open `index.html` in a browser.
+Serve the folder (above) rather than opening the file directly, so the
+`img/` scripts load.
 
 ## Host it with GitHub Pages
 
@@ -46,11 +47,11 @@ Or just open `index.html` in a browser.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole game — markup, styles, roster, logic, and every image inlined as base64 data URIs (~10.3 MB) |
+| `index.html` | The game — markup, styles, roster, and logic |
+| `img/img-*.js` | Character portraits as base64 data URIs, split into chunks |
 | `README.md` | This file |
 | `.nojekyll` | Tells GitHub Pages to serve the files exactly as-is |
 
-Portraits live in an `IMG_MAP` object inside `index.html`, keyed by character
-slug — the character's name lowercased with punctuation removed and spaces as
-hyphens — and `charImg()` looks each portrait up there. There are no external
-image files to upload, which keeps the repo pushable as plain text.
+Portraits live in an `IMG_MAP` object built by the `img/img-*.js` chunks,
+keyed by character slug — the character's name lowercased with punctuation
+removed and spaces as hyphens — and `charImg()` looks each portrait up there.
