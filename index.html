@@ -1702,9 +1702,17 @@
         base.setDate(base.getDate() + (n - 1));
         return base;
       }
-      function characterForDay(n) {
+      function characterForDay(n, mode) {
         var h = (n * 2654435761) % 4294967296;
-        return CHARACTERS[h % CHARACTERS.length];
+        var idx = h % CHARACTERS.length;
+        if (mode === "emoji") {
+          /* Emoji mode gets its own character, never the Hints one. */
+          var h2 = ((n + 7919) * 2246822519) % 4294967296;
+          var idx2 = h2 % CHARACTERS.length;
+          if (idx2 === idx) idx2 = (idx2 + 1) % CHARACTERS.length;
+          return CHARACTERS[idx2];
+        }
+        return CHARACTERS[idx];
       }
       var todayNum = dayNumberFor(new Date());
       var currentDay = todayNum;
@@ -2299,7 +2307,7 @@
       function loadGame(dayNum, skipSave) {
         if (!skipSave) saveCurrent();
         currentDay = dayNum;
-        target = characterForDay(dayNum);
+        target = characterForDay(dayNum, gameMode);
         guesses = [];
         gameOver = false;
         lastWon = false;
