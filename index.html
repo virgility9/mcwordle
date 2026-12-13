@@ -256,7 +256,7 @@
       .tile.close { background: var(--close); color: var(--close-ink); }
       .tile.miss { background: var(--miss); color: var(--miss-ink); }
       @keyframes flipIn { from { transform: rotateX(88deg); opacity: 0.2; } to { transform: rotateX(0); opacity: 1; } }
-      .tile.flip { animation: flipIn 0.45s ease both; }
+      .tile.flip { animation: flipIn 0.7s ease both; }
       .empty-note { color: var(--ink-soft); text-align: center; padding: 8px; margin: 0; }
 
       /* ---------- End panel ---------- */
@@ -1941,7 +1941,7 @@
         tiles.forEach(function (tile, i) {
           var d = document.createElement("div");
           d.className = "tile " + tile.state + (animate ? " flip" : "");
-          if (animate) d.style.animationDelay = (i * 90) + "ms";
+          if (animate) d.style.animationDelay = (i * 140) + "ms";
           var lab = document.createElement("span");
           lab.className = "t-label";
           lab.textContent = tile.label;
@@ -2108,7 +2108,7 @@
             els.endPanel.hidden = false;
             showResults(won);
           }, 360);
-        }, 1600);
+        }, 2200);
       }
 
       function submitGuess(name) {
