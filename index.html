@@ -470,6 +470,27 @@
         .guess-head { flex-wrap: wrap; }
         main .lb-row .btn { padding-inline: 10px; }
       }
+
+      /* ---------- Results screen ---------- */
+      .results-view { max-width: 760px; margin: 0 auto; padding: 12px 16px 28px; }
+      .results-view[hidden] { display: none; }
+      .results-card { text-align: center; }
+      .results-kicker { color: var(--gold-bg); font-weight: 700; letter-spacing: 0.14em; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 4px; }
+      .results-name { font-family: "Bebas Neue", sans-serif; font-size: clamp(2.4rem, 9vw, 3.6rem); line-height: 1; color: var(--red-bright); margin: 6px 0 2px; }
+      .results-img { display: block; width: min(280px, 72vw); aspect-ratio: 1; object-fit: cover; object-position: center 22%; border-radius: 14px; border: 3px solid var(--red); margin: 8px auto; background: var(--panel-2); }
+      .results-facts { color: var(--ink-soft); margin: 4px 0 12px; }
+      .results-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+      .results-stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+      .results-stat .rs-label { display: block; color: var(--ink-soft); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+      .results-stat .rs-value { display: block; font-size: 1.9rem; font-weight: 800; color: var(--gold-bg); line-height: 1.15; }
+      .share-box { background: #fff; color: #111; border-radius: 10px; padding: 12px 14px; text-align: left; margin: 10px 0; font-size: 0.95rem; }
+      .share-box .share-grid { font-size: 1.05rem; line-height: 1.35; letter-spacing: 0.08em; margin: 6px 0; white-space: pre-line; }
+      .results-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+      .results-actions .btn { width: 100%; }
+      .resets-row { display: flex; justify-content: space-between; align-items: center; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-weight: 700; }
+      .resets-row .resets-label { color: var(--ink-soft); letter-spacing: 0.1em; font-size: 0.8rem; text-transform: uppercase; }
+      #results-lb-slot .lb-panel { margin-top: 10px; }
+      #results-lb-slot .lb-list { max-height: 320px; }
     </style>
   </head>
   <body>
@@ -561,6 +582,34 @@
         </div>
       </section>
     </main>
+    <section class="results-view" id="results-view" hidden aria-labelledby="results-title">
+      <div class="panel results-card">
+        <p class="results-kicker" id="results-kicker">Daily</p>
+        <h2 id="results-title">You got it!</h2>
+        <img class="results-img" id="results-img" alt="" width="360" height="360" />
+        <div class="results-name" id="results-name"></div>
+        <p class="results-facts" id="results-facts"></p>
+        <div class="results-stats">
+          <div class="results-stat"><span class="rs-label">Guesses</span><span class="rs-value" id="results-guesses">0</span></div>
+          <div class="results-stat"><span class="rs-label">Time</span><span class="rs-value" id="results-time">0:00</span></div>
+        </div>
+        <div class="share-box">
+          <div id="share-title"></div>
+          <div class="share-grid" id="share-grid"></div>
+          <div>Play now! -&gt; mcwordlee.web.app</div>
+        </div>
+        <div class="results-actions">
+          <button class="btn" id="copy-btn" type="button">Copy</button>
+          <button class="btn ghost" id="share-btn" type="button">Share</button>
+          <button class="btn ghost" id="results-back-btn" type="button">Back to game</button>
+          <button class="btn" id="results-again-btn" type="button">Play yesterday</button>
+        </div>
+        <p class="msg" id="results-msg" aria-live="polite"></p>
+      </div>
+      <div class="resets-row"><span class="resets-label">Leaderboard resets in</span><span id="resets-count">--:--:--</span></div>
+      <div id="results-lb-slot"></div>
+    </section>
+
 
     <script>window.IMG_MAP = {};</script>
     <script src="img/img-0.js"></script>
@@ -1633,6 +1682,8 @@
       var guesses = [];
       var gameOver = false;
       var lastWon = false;
+      var startedAt = 0;
+      var elapsedSec = 0;
       var savedGames = {}; /* per day+mode progress, kept for this session only */
       var stats = { played: 0, won: 0, streak: 0 };
 
@@ -1670,7 +1721,25 @@
         todayBtn: document.getElementById("today-btn"),
         dayPicker: document.getElementById("day-picker"),
         archiveBanner: document.getElementById("archive-banner"),
-        againBtn: document.getElementById("again-btn")
+        againBtn: document.getElementById("again-btn"),
+        main: document.querySelector("main.wrap"),
+        resultsView: document.getElementById("results-view"),
+        resultsKicker: document.getElementById("results-kicker"),
+        resultsTitle: document.getElementById("results-title"),
+        resultsImg: document.getElementById("results-img"),
+        resultsName: document.getElementById("results-name"),
+        resultsFacts: document.getElementById("results-facts"),
+        resultsGuesses: document.getElementById("results-guesses"),
+        resultsTime: document.getElementById("results-time"),
+        shareTitle: document.getElementById("share-title"),
+        shareGrid: document.getElementById("share-grid"),
+        copyBtn: document.getElementById("copy-btn"),
+        shareBtn: document.getElementById("share-btn"),
+        resultsBackBtn: document.getElementById("results-back-btn"),
+        resultsAgainBtn: document.getElementById("results-again-btn"),
+        resultsMsg: document.getElementById("results-msg"),
+        resetsCount: document.getElementById("resets-count"),
+        resultsLbSlot: document.getElementById("results-lb-slot")
       };
 
       function normalize(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -1891,9 +1960,59 @@
           won ? "good" : "error");
       }
 
+
+      function fmtTime(sec) {
+        sec = Math.max(0, Math.round(sec || 0));
+        return Math.floor(sec / 60) + ":" + pad2(sec % 60);
+      }
+      function shareText() {
+        var grid = guesses.map(function (g) {
+          return compare(g).map(function (t) {
+            return t.state === "hit" ? "\u{1F7E9}" : t.state === "close" ? "\u{1F7E8}" : "\u{1F7E5}";
+          }).join("");
+        }).join("\n");
+        var title = (gameMode === "emoji" ? "Emoji" : "Classic") + " MCWordle #" + currentDay +
+          " — " + (lastWon ? guesses.length : "X") + "/" + maxGuesses() + " · " + fmtTime(elapsedSec);
+        return { title: title, grid: grid, full: title + "\n" + grid + "\nPlay now! -> mcwordlee.web.app" };
+      }
+      function moveLeaderboard(toResults) {
+        var panel = document.querySelector(".lb-panel");
+        if (!panel) return;
+        if (toResults) els.resultsLbSlot.appendChild(panel);
+        else els.main.appendChild(panel);
+      }
+      function showResults(won) {
+        var share = shareText();
+        els.resultsKicker.textContent = (isDaily() ? "Daily" : "Archive") + " #" + currentDay + " · " + (gameMode === "emoji" ? "Emoji mode" : "Hints mode");
+        els.resultsTitle.textContent = won ? "Character identified!" : "Out of guesses";
+        els.resultsImg.src = charImg(target);
+        els.resultsImg.alt = target.name + " portrait";
+        els.resultsName.textContent = target.name;
+        els.resultsFacts.textContent =
+          (target.real !== target.name ? target.real + " · " : "") +
+          "Played by " + target.actor + " · First appeared in " + target.film + " (" + target.year + ") · " + target.studio;
+        els.resultsGuesses.textContent = guesses.length;
+        els.resultsTime.textContent = fmtTime(elapsedSec);
+        els.shareTitle.textContent = share.title;
+        els.shareGrid.textContent = share.grid;
+        els.resultsAgainBtn.hidden = isDaily() && currentDay <= 1;
+        els.resultsAgainBtn.textContent = isDaily() ? "Play yesterday" : "Back to today's daily";
+        els.resultsMsg.textContent = "";
+        moveLeaderboard(true);
+        els.main.hidden = true;
+        els.resultsView.hidden = false;
+        window.scrollTo(0, 0);
+      }
+      function hideResults() {
+        moveLeaderboard(false);
+        els.resultsView.hidden = true;
+        els.main.hidden = false;
+      }
+
       function endGame(won) {
         gameOver = true;
         lastWon = won;
+        elapsedSec = startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0;
         /* Only today's daily counts toward stats, and only once per mode.
            Archive games are never recorded. */
         if (isDaily()) {
@@ -1903,7 +2022,8 @@
             if (won) { stats.won += 1; stats.streak += 1; } else { stats.streak = 0; }
             savedGames[stateKey()] = {
               guesses: guesses.map(function (g) { return g.name; }),
-              over: true, won: won, recorded: true
+              over: true, won: won, recorded: true,
+              startedAt: startedAt, elapsedSec: elapsedSec
             };
             if (window.MCWordleLeaderboard) {
               window.MCWordleLeaderboard.submit({
@@ -1914,7 +2034,8 @@
         }
         showEnd(won);
         renderStats();
-        els.endPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        saveCurrent();
+        showResults(won);
       }
 
       function submitGuess(name) {
@@ -1931,6 +2052,7 @@
           setMessage("You already guessed " + c.name + " — try someone else.", "error");
           return;
         }
+        if (!startedAt) startedAt = Date.now();
         guesses.push(c);
         var tiles = compare(c);
         renderGuessCard(c, tiles, true);
@@ -2048,7 +2170,9 @@
           guesses: guesses.map(function (g) { return g.name; }),
           over: gameOver,
           won: lastWon,
-          recorded: prev ? !!prev.recorded : false
+          recorded: prev ? !!prev.recorded : false,
+          startedAt: startedAt,
+          elapsedSec: elapsedSec
         };
       }
 
@@ -2090,10 +2214,11 @@
       function tickCountdown() {
         var fresh = dayNumberFor(new Date());
         if (fresh !== todayNum) { todayNum = fresh; renderDayBar(); }
-        if (!isDaily()) { els.dayCount.textContent = ""; return; }
         var now = new Date();
         var mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
         var s = Math.max(0, Math.floor((mid - now) / 1000));
+        els.resetsCount.textContent = pad2(Math.floor(s / 3600)) + ":" + pad2(Math.floor((s % 3600) / 60)) + ":" + pad2(s % 60);
+        if (!isDaily()) { els.dayCount.textContent = ""; return; }
         els.dayCount.textContent = "Next in " +
           pad2(Math.floor(s / 3600)) + ":" + pad2(Math.floor((s % 3600) / 60)) + ":" + pad2(s % 60);
       }
@@ -2105,6 +2230,9 @@
         guesses = [];
         gameOver = false;
         lastWon = false;
+        startedAt = 0;
+        elapsedSec = 0;
+        hideResults();
         els.results.querySelectorAll(".guess-card").forEach(function (el) { el.remove(); });
         els.emptyNote.hidden = false;
         els.endPanel.hidden = true;
@@ -2118,6 +2246,8 @@
         setMessage("", "");
         var saved = savedGames[stateKey()];
         if (saved) {
+          startedAt = saved.startedAt || 0;
+          elapsedSec = saved.elapsedSec || 0;
           saved.guesses.forEach(function (name) {
             var c = findCharacter(name);
             if (!c) return;
@@ -2152,6 +2282,34 @@
         var parts = els.dayPicker.value.split("-");
         var n = dayNumberFor(new Date(+parts[0], +parts[1] - 1, +parts[2]));
         if (n >= 1 && n <= todayNum) loadGame(n);
+      });
+
+      els.resultsBackBtn.addEventListener("click", function () {
+        hideResults();
+        window.scrollTo(0, 0);
+      });
+      els.resultsAgainBtn.addEventListener("click", function () {
+        if (isDaily()) { if (currentDay > 1) loadGame(currentDay - 1); }
+        else loadGame(todayNum);
+      });
+      els.copyBtn.addEventListener("click", function () {
+        var text = shareText().full;
+        function done() { els.resultsMsg.textContent = "Copied — paste it anywhere."; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { els.resultsMsg.textContent = text; });
+        } else {
+          els.resultsMsg.textContent = text;
+        }
+      });
+      els.shareBtn.addEventListener("click", function () {
+        var text = shareText().full;
+        if (navigator.share) {
+          navigator.share({ title: "MCWordle", text: text }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            els.resultsMsg.textContent = "Copied — paste it anywhere.";
+          });
+        }
       });
 
       loadGame(todayNum);
