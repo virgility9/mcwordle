@@ -2028,13 +2028,14 @@
 
       function setMode(mode) {
         if (mode === gameMode) return;
+        saveCurrent(); /* save under the OLD mode before switching */
         gameMode = mode;
         var isEmoji = gameMode === "emoji";
         els.modeHintsBtn.classList.toggle("active", !isEmoji);
         els.modeEmojiBtn.classList.toggle("active", isEmoji);
         els.modeHintsBtn.setAttribute("aria-pressed", isEmoji ? "false" : "true");
         els.modeEmojiBtn.setAttribute("aria-pressed", isEmoji ? "true" : "false");
-        loadGame(currentDay);
+        loadGame(currentDay, true);
       }
 
       /* ---------- Day loading ---------- */
@@ -2097,8 +2098,8 @@
           pad2(Math.floor(s / 3600)) + ":" + pad2(Math.floor((s % 3600) / 60)) + ":" + pad2(s % 60);
       }
 
-      function loadGame(dayNum) {
-        saveCurrent();
+      function loadGame(dayNum, skipSave) {
+        if (!skipSave) saveCurrent();
         currentDay = dayNum;
         target = characterForDay(dayNum);
         guesses = [];
