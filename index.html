@@ -2359,6 +2359,11 @@
             showEnd(saved.won);
           }
         }
+        if (!gameOver && !startedAt) {
+          /* Timer starts when the player takes/opens the game. */
+          startedAt = Date.now();
+          saveCurrent();
+        }
         renderDayBar();
         renderModeNote();
         renderHints();
