@@ -507,6 +507,15 @@
       .resets-row .resets-label { color: var(--ink-soft); letter-spacing: 0.1em; font-size: 0.8rem; text-transform: uppercase; }
       #results-lb-slot .lb-panel { margin-top: 10px; }
       #results-lb-slot .lb-list { max-height: 320px; }
+
+      main.wrap { transition: opacity 0.35s ease, transform 0.35s ease; }
+      main.wrap.fading-out { opacity: 0; transform: translateY(8px); }
+      @keyframes resultsFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+      .results-view:not([hidden]) { animation: resultsFadeIn 0.45s ease both; }
+      @media (prefers-reduced-motion: reduce) {
+        main.wrap { transition: none; }
+        .results-view:not([hidden]) { animation: none; }
+      }
     </style>
   </head>
   <body>
@@ -2085,7 +2094,21 @@
         showEnd(won);
         renderStats();
         saveCurrent();
-        showResults(won);
+        /* Let the tile flip animation finish so the connections are
+           visible, then fade over to the results screen. */
+        els.endPanel.hidden = true;
+        var card = els.results.querySelector(".guess-card");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        var endDay = currentDay, endMode = gameMode, endCount = guesses.length;
+        setTimeout(function () {
+          if (!gameOver || currentDay !== endDay || gameMode !== endMode || guesses.length !== endCount) return;
+          els.main.classList.add("fading-out");
+          setTimeout(function () {
+            els.main.classList.remove("fading-out");
+            els.endPanel.hidden = false;
+            showResults(won);
+          }, 360);
+        }, 1600);
       }
 
       function submitGuess(name) {
