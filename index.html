@@ -472,7 +472,23 @@
       }
 
       /* ---------- Results screen ---------- */
-      .results-view { max-width: 760px; margin: 0 auto; padding: 12px 16px 28px; }
+      .results-view { max-width: 1180px; margin: 0 auto; padding: 12px 16px 28px; }
+      .results-grid { display: grid; gap: 12px; align-items: start; }
+      .results-side { min-width: 0; }
+      .prev-days { margin-top: 16px; }
+      .prev-days h3 { font-family: "Bebas Neue", sans-serif; letter-spacing: 0.06em; font-size: 1.3rem; margin: 0 0 8px; }
+      .prev-days-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .prev-day-card { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+      .prev-day-num { background: #fff; color: #111; font-weight: 800; border-radius: 999px; padding: 2px 10px; }
+      .prev-day-mode { color: var(--gold-bg); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; flex: 1; }
+      @media (min-width: 1024px) {
+        .results-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        #results-lb-slot .lb-list { max-height: 520px; }
+      }
+      @media (max-width: 640px) {
+        .prev-day-card { flex-direction: column; align-items: stretch; text-align: center; }
+        .prev-day-mode { flex: none; }
+      }
       .results-view[hidden] { display: none; }
       .results-card { text-align: center; }
       .results-kicker { color: var(--gold-bg); font-weight: 700; letter-spacing: 0.14em; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 4px; }
@@ -583,6 +599,7 @@
       </section>
     </main>
     <section class="results-view" id="results-view" hidden aria-labelledby="results-title">
+     <div class="results-grid">
       <div class="panel results-card">
         <p class="results-kicker" id="results-kicker">Daily</p>
         <h2 id="results-title">You got it!</h2>
@@ -606,8 +623,15 @@
         </div>
         <p class="msg" id="results-msg" aria-live="polite"></p>
       </div>
-      <div class="resets-row"><span class="resets-label">Leaderboard resets in</span><span id="resets-count">--:--:--</span></div>
-      <div id="results-lb-slot"></div>
+      <div class="results-side">
+        <div class="resets-row"><span class="resets-label">Resets in</span><span id="resets-count">--:--:--</span></div>
+        <div id="results-lb-slot"></div>
+      </div>
+     </div>
+     <div class="prev-days" id="prev-days">
+       <h3>Play previous days</h3>
+       <div class="prev-days-row" id="prev-days-row"></div>
+     </div>
     </section>
 
 
@@ -1739,7 +1763,9 @@
         resultsAgainBtn: document.getElementById("results-again-btn"),
         resultsMsg: document.getElementById("results-msg"),
         resetsCount: document.getElementById("resets-count"),
-        resultsLbSlot: document.getElementById("results-lb-slot")
+        resultsLbSlot: document.getElementById("results-lb-slot"),
+        prevDays: document.getElementById("prev-days"),
+        prevDaysRow: document.getElementById("prev-days-row")
       };
 
       function normalize(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -1998,6 +2024,30 @@
         els.resultsAgainBtn.hidden = isDaily() && currentDay <= 1;
         els.resultsAgainBtn.textContent = isDaily() ? "Play yesterday" : "Back to today's daily";
         els.resultsMsg.textContent = "";
+        els.prevDaysRow.innerHTML = "";
+        var shownPrev = 0;
+        for (var d = currentDay - 1; d >= 1 && shownPrev < 3; d--, shownPrev++) {
+          (function (day) {
+            var card = document.createElement("div");
+            card.className = "prev-day-card";
+            var num = document.createElement("span");
+            num.className = "prev-day-num";
+            num.textContent = "#" + day;
+            var mode = document.createElement("span");
+            mode.className = "prev-day-mode";
+            mode.textContent = gameMode === "emoji" ? "Emoji" : "Classic";
+            var btn = document.createElement("button");
+            btn.className = "btn";
+            btn.type = "button";
+            btn.textContent = "Play";
+            btn.addEventListener("click", function () { loadGame(day); });
+            card.appendChild(num);
+            card.appendChild(mode);
+            card.appendChild(btn);
+            els.prevDaysRow.appendChild(card);
+          })(d);
+        }
+        els.prevDays.hidden = shownPrev === 0;
         moveLeaderboard(true);
         els.main.hidden = true;
         els.resultsView.hidden = false;
