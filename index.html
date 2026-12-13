@@ -31,7 +31,7 @@
         --miss: #c0231c;
         --miss-ink: #ffffff;
         --focus: #2563eb;
-        --shadow: 0 10px 30px rgba(16, 20, 30, 0.12);
+        --shadow: 0 2px 8px rgba(16, 20, 30, 0.10);
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -52,7 +52,7 @@
           --miss: #d92c22;
           --miss-ink: #ffffff;
           --focus: #7aa5ff;
-          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+          --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
       }
 
@@ -66,7 +66,7 @@
         font-size: 1rem;
         line-height: 1.45;
       }
-      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 48px; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 12px 16px 24px; }
 
       /* ---------- Hero band ---------- */
       .hero {
@@ -78,7 +78,7 @@
       .hero img {
         display: block;
         width: 100%;
-        height: 258px;
+        height: clamp(124px, 24vh, 168px);
         object-fit: cover;
         object-position: center 30%;
       }
@@ -88,55 +88,55 @@
         display: flex; align-items: flex-end;
       }
       .hero .hero-inner {
-        width: 100%; max-width: 880px; margin: 0 auto; padding: 14px 16px;
+        width: 100%; max-width: 1180px; margin: 0 auto; padding: 10px 16px;
         display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
       }
       .hero .hero-line { color: #f5f0e6; font-weight: 600; font-size: 1.02rem; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-      .hero-brand { flex: 1 1 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; }
-      .marvel-mark { background: #e62429; color: #ffffff; font-family: "Bebas Neue", "Barlow", sans-serif; font-size: 2.15rem; line-height: 0.95; letter-spacing: 0.16em; padding: 6px 12px 2px 15px; box-shadow: 0 2px 12px rgba(0,0,0,0.5); }
-      .mcu-line { color: #ffffff; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; line-height: 1.5; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
-      .game-title { font-family: "Bebas Neue", "Barlow", sans-serif; color: var(--gold-bg); font-size: 2rem; letter-spacing: 0.14em; line-height: 1.05; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+      .hero-brand { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+      .marvel-mark { background: #e62429; color: #ffffff; font-family: "Bebas Neue", "Barlow", sans-serif; font-size: 1.7rem; line-height: 0.95; letter-spacing: 0.16em; padding: 5px 10px 2px 13px; box-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+      .mcu-line { flex-basis: 100%; color: #ffffff; font-weight: 700; font-size: 0.64rem; letter-spacing: 0.24em; text-transform: uppercase; line-height: 1.5; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+      .game-title { font-family: "Bebas Neue", "Barlow", sans-serif; color: var(--gold-bg); font-size: 1.85rem; letter-spacing: 0.14em; line-height: 1.05; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
       .hero .hero-line strong { color: var(--gold-bg); font-weight: 700; }
-      .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
       .chip {
         background: rgba(10, 12, 18, 0.72);
         border: 1px solid rgba(245, 195, 59, 0.55);
         color: #ffe9a8;
         border-radius: 999px;
-        padding: 5px 12px;
-        font-size: 0.85rem; font-weight: 600;
-        min-height: 2rem; display: inline-flex; align-items: center; gap: 5px;
+        padding: 3px 9px;
+        font-size: 0.8rem; font-weight: 600;
+        min-height: 1.7rem; display: inline-flex; align-items: center; gap: 5px;
       }
 
       /* ---------- Panels ---------- */
       .panel {
         background: var(--panel);
         border: 1px solid var(--line);
-        border-radius: 14px;
+        border-radius: 10px;
         box-shadow: var(--shadow);
-        padding: 18px;
-        margin-top: 18px;
+        padding: 14px;
+        margin-top: 0;
       }
       h2 {
         font-family: "Bebas Neue", "Barlow", sans-serif;
         font-weight: 400;
-        font-size: 1.55rem;
+        font-size: 1.35rem;
         letter-spacing: 0.04em;
         margin: 0 0 4px;
       }
-      .sub { color: var(--ink-soft); margin: 0 0 12px; font-size: 0.95rem; }
+      .sub { color: var(--ink-soft); margin: 0 0 8px; font-size: 0.9rem; line-height: 1.35; }
 
       /* ---------- Mystery / hints ---------- */
-      .mystery-top { display: flex; gap: 16px; align-items: flex-start; }
+      .mystery-top { display: flex; gap: 12px; align-items: center; }
       .mystery-mark {
         flex: 0 0 auto;
-        width: 74px; height: 74px;
+        width: 52px; height: 52px;
         border-radius: 50%;
         background: var(--panel-2);
         border: 2px dashed var(--red);
         color: var(--red-bright);
         font-family: "Bebas Neue", sans-serif;
-        font-size: 2.6rem;
+        font-size: 1.9rem;
         display: flex; align-items: center; justify-content: center;
         line-height: 1;
       }
@@ -148,13 +148,13 @@
         padding: 6px;
         text-align: center;
       }
-      .hints { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+      .hints { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
       .hints li {
         display: flex; gap: 10px; align-items: flex-start;
         background: var(--panel-2);
-        border-radius: 10px;
-        padding: 10px 12px;
-        font-size: 0.97rem;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 0.94rem; line-height: 1.35;
       }
       .hints li.locked { color: var(--ink-soft); font-style: italic; }
       .hint-num {
@@ -167,24 +167,24 @@
       }
       .hints li.locked .hint-num { color: var(--ink-soft); }
 
-      .pips { display: flex; gap: 6px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
-      .pip { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--ink-soft); }
+      .pips { display: flex; gap: 5px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+      .pip { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink-soft); }
       .pip.used { background: var(--red); border-color: var(--red); }
       .pip.won { background: var(--hit); border-color: var(--hit); }
       .pips .pip-label { font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; margin-left: 4px; }
 
       /* ---------- Guess controls ---------- */
       .guess-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
-      .combo { position: relative; flex: 1 1 260px; }
+      .combo { position: relative; flex: 1 1 220px; min-width: 0; }
       .combo input {
         width: 100%;
         font: inherit;
-        padding: 10px 14px;
-        border-radius: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
         border: 2px solid var(--line);
         background: var(--panel);
         color: var(--ink);
-        min-height: 3rem;
+        min-height: 2.75rem;
       }
       .combo input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 30%, transparent); }
       .combo input:disabled { opacity: 0.55; }
@@ -209,8 +209,8 @@
       .suggestions .s-real { color: var(--ink-soft); font-size: 0.88rem; }
       .btn {
         font: inherit; font-weight: 700;
-        border-radius: 10px; border: none; cursor: pointer;
-        padding: 10px 22px; min-height: 3rem;
+        border-radius: 8px; border: none; cursor: pointer;
+        padding: 8px 18px; min-height: 2.75rem;
         background: var(--red); color: #fff;
       }
       .btn:hover { filter: brightness(1.1); }
@@ -219,7 +219,7 @@
         background: var(--panel); color: var(--ink);
         border: 2px solid var(--line);
       }
-      .msg { min-height: 1.5em; margin: 10px 0 0; font-weight: 600; }
+      .msg { min-height: 1.3em; margin: 6px 0 0; font-weight: 600; }
       .msg.error { color: var(--red-bright); }
       .msg.good { color: var(--hit); }
       @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
@@ -229,80 +229,246 @@
       .guess-card {
         background: var(--panel);
         border: 1px solid var(--line);
-        border-radius: 14px;
+        border-radius: 10px;
         box-shadow: var(--shadow);
-        padding: 14px 16px 16px;
-        margin-top: 14px;
+        padding: 10px 12px 12px;
+        margin-top: 0;
       }
-      .guess-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .guess-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
       .guess-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
-      .guess-photo { flex: 0 0 auto; width: 62px; height: 62px; border-radius: 12px; object-fit: cover; object-position: center 22%; border: 2px solid var(--line); background: var(--panel-2); }
+      .guess-photo { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; object-position: center 22%; border: 2px solid var(--line); background: var(--panel-2); }
       .s-thumb { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 8px; object-fit: cover; object-position: center 22%; background: var(--panel-2); }
-      .reveal-img { display: block; width: 148px; height: 148px; object-fit: cover; object-position: center 22%; border-radius: 16px; border: 3px solid var(--red); margin: 4px auto 10px; background: var(--panel-2); }
-      .guess-name { font-family: "Bebas Neue", sans-serif; font-size: 1.45rem; letter-spacing: 0.04em; }
+      .reveal-img { display: block; width: 104px; height: 104px; object-fit: cover; object-position: center 22%; border-radius: 10px; border: 3px solid var(--red); margin: 2px auto 8px; background: var(--panel-2); }
+      .guess-name { font-family: "Bebas Neue", sans-serif; font-size: 1.25rem; letter-spacing: 0.04em; }
       .guess-name .real { font-family: "Barlow", sans-serif; font-size: 0.9rem; letter-spacing: 0; color: var(--ink-soft); font-weight: 500; margin-left: 8px; }
       .guess-count { color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; }
-      .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      @media (min-width: 720px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+      .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
       .tile {
-        border-radius: 10px;
-        padding: 8px 6px 9px;
+        border-radius: 8px;
+        padding: 6px 4px 7px;
         text-align: center;
         display: flex; flex-direction: column; justify-content: center; gap: 1px;
-        min-height: 68px;
+        min-height: 54px;
       }
       .tile .t-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.85; }
-      .tile .t-value { font-weight: 700; font-size: 0.86rem; line-height: 1.2; overflow-wrap: anywhere; }
+      .tile .t-value { font-weight: 700; font-size: 0.82rem; line-height: 1.2; overflow-wrap: anywhere; }
       .tile.hit { background: var(--hit); color: var(--hit-ink); }
       .tile.close { background: var(--close); color: var(--close-ink); }
       .tile.miss { background: var(--miss); color: var(--miss-ink); }
       @keyframes flipIn { from { transform: rotateX(88deg); opacity: 0.2; } to { transform: rotateX(0); opacity: 1; } }
       .tile.flip { animation: flipIn 0.45s ease both; }
-      .empty-note { color: var(--ink-soft); text-align: center; padding: 20px 8px 8px; margin: 0; }
+      .empty-note { color: var(--ink-soft); text-align: center; padding: 8px; margin: 0; }
 
       /* ---------- End panel ---------- */
       .end-panel { text-align: center; }
-      .end-panel h2 { font-size: 2rem; }
-      .end-panel .reveal-name { font-family: "Bebas Neue", sans-serif; font-size: 2.4rem; letter-spacing: 0.04em; color: var(--red-bright); line-height: 1.05; }
-      .end-panel .reveal-facts { color: var(--ink-soft); margin: 6px 0 16px; }
+      .end-panel h2 { font-size: 1.6rem; }
+      .end-panel .reveal-name { font-family: "Bebas Neue", sans-serif; font-size: 2rem; letter-spacing: 0.04em; color: var(--red-bright); line-height: 1.05; }
+      .end-panel .reveal-facts { color: var(--ink-soft); margin: 4px 0 10px; }
       [hidden] { display: none !important; }
 
       /* ---------- Legend ---------- */
-      .legend { margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px 14px; }
-      .legend h2 { font-weight: 700; font-size: 1.05rem; padding: 10px 0 4px; margin: 0; }
-      .legend-grid { display: grid; gap: 8px; margin-top: 8px; }
-      .legend-row { display: flex; gap: 10px; align-items: center; font-size: 0.95rem; }
-      .swatch { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 7px; }
+      .legend { margin-top: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px 12px; box-shadow: var(--shadow); }
+      .legend h2 { font-weight: 700; font-size: 1rem; padding: 0; margin: 0; }
+      .legend-grid { display: grid; gap: 6px; margin-top: 8px; }
+      .legend-row { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; line-height: 1.3; }
+      .swatch { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px; }
       .swatch.hit { background: var(--hit); }
       .swatch.close { background: var(--close); }
       .swatch.miss { background: var(--miss); }
       .legend p { color: var(--ink-soft); font-size: 0.92rem; margin: 10px 0 0; }
 
       /* ---------- Mode switch ---------- */
-      .mode-switch { display: flex; gap: 8px; margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px; box-shadow: var(--shadow); }
-      .mode-btn { flex: 1 1 0; font: inherit; font-weight: 700; font-size: 0.98rem; border: 2px solid transparent; background: transparent; color: var(--ink-soft); border-radius: 999px; padding: 10px 12px; min-height: 2.9rem; cursor: pointer; }
+      .mode-switch { display: flex; gap: 6px; margin-top: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: var(--shadow); }
+      .mode-btn { flex: 1 1 0; font: inherit; font-weight: 700; font-size: 0.95rem; border: 2px solid transparent; background: transparent; color: var(--ink-soft); border-radius: 8px; padding: 7px 10px; min-height: 2.5rem; cursor: pointer; }
       .mode-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
       .mode-btn:not(.active):hover { background: var(--panel-2); color: var(--ink); }
       .mode-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-      .mode-note { text-align: center; color: var(--ink-soft); font-size: 0.92rem; margin: 8px 4px 0; }
+      .mode-note { text-align: center; color: var(--ink-soft); font-size: 0.88rem; margin: 0; }
       /* ---------- Emoji clue ---------- */
-      .emoji-stage { text-align: center; padding: 10px 6px 4px; }
-      .emoji-string { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 3.4rem; line-height: 1.25; letter-spacing: 0.08em; word-break: break-word; }
-      @media (max-width: 480px) { .emoji-string { font-size: 2.7rem; } }
-      .emoji-caption { color: var(--ink-soft); font-size: 0.95rem; margin: 8px 0 0; }
+      .emoji-stage { text-align: center; padding: 4px; }
+      .emoji-string { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: clamp(2.3rem, 8vw, 3rem); line-height: 1.2; letter-spacing: 0.08em; word-break: break-word; }
+      
+      .emoji-caption { color: var(--ink-soft); font-size: 0.9rem; margin: 4px 0 0; }
       /* ---------- Day bar / archive ---------- */
-      .day-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-      .day-nav .btn { min-height: 2.6rem; padding: 8px 16px; }
-      .day-pick { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-soft); font-size: 0.92rem; }
-      .day-pick input { font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); min-height: 2.6rem; }
+      .day-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "prev next" "date today"; gap: 6px; align-items: stretch; margin-top: 8px; }
+      .day-nav .btn { min-height: 2.5rem; padding: 7px 10px; width: 100%; }
+      #prev-day { grid-area: prev; }
+      #next-day { grid-area: next; }
+      #today-btn { grid-area: today; }
+      .day-pick { grid-area: date; display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink-soft); font-size: 0.88rem; min-width: 0; }
+      .day-pick input { font: inherit; padding: 6px 8px; border-radius: 8px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); min-height: 2.5rem; min-width: 0; flex: 1 1 auto; }
       .day-count { color: var(--ink-soft); font-size: 0.9rem; margin: 2px 0 0; font-weight: 600; }
-      .archive-banner { margin: 12px 0 0; background: var(--panel-2); border-radius: 10px; padding: 10px 12px; font-weight: 600; font-size: 0.95rem; }
-      .emoji-reveal-row { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+      .archive-banner { margin: 8px 0 0; background: var(--panel-2); border-radius: 8px; padding: 8px 10px; font-weight: 600; font-size: 0.9rem; }
+      .emoji-reveal-row { margin-top: 8px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
       .emoji-chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
-      footer { margin-top: 22px; color: var(--ink-soft); font-size: 0.85rem; text-align: center; }
+      footer { margin-top: 12px; color: var(--ink-soft); font-size: 0.85rem; text-align: center; }
+
+
+      /* ---------- Responsive compact layout ---------- */
+      main.wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "mode"
+          "note"
+          "mystery"
+          "guess"
+          "results"
+          "end"
+          "day"
+          "legend"
+          "leaderboard";
+        gap: 10px;
+        align-items: start;
+      }
+      main.wrap:has(#end-panel[hidden]) {
+        grid-template-areas:
+          "mode"
+          "note"
+          "mystery"
+          "guess"
+          "results"
+          "day"
+          "legend"
+          "leaderboard";
+      }
+      main.wrap > * { min-width: 0; }
+      .mode-switch { grid-area: mode; }
+      .mode-note { grid-area: note; }
+      .day-panel { grid-area: day; }
+      .mystery-panel { grid-area: mystery; }
+      .guess-panel { grid-area: guess; }
+      #results { grid-area: results; display: grid; gap: 10px; align-content: start; }
+      .end-panel { grid-area: end; }
+      .legend { grid-area: legend; }
+      .mode-note { display: none; }
+      main .lb-panel { grid-area: leaderboard; margin-top: 0; }
+      main .lb-row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+      main .lb-row input {
+        flex: 1 1 auto; min-width: 0; padding: 7px 10px; border-radius: 8px;
+        border: 1px solid var(--border); background: transparent; color: inherit; font: inherit;
+      }
+      main .lb-row .btn { flex: 0 0 auto; white-space: nowrap; }
+      main .lb-list {
+        list-style: none; margin: 6px 0 0; padding: 0 2px 0 0;
+        max-height: 150px; overflow-y: auto;
+      }
+      main .lb-list li {
+        display: flex; justify-content: space-between; gap: 6px;
+        padding: 5px 2px; border-bottom: 1px solid var(--border);
+      }
+      main .lb-rank { opacity: 0.65; min-width: 2ch; }
+      main .lb-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      @media (min-width: 1024px) {
+        main.wrap {
+          grid-template-columns: minmax(0, 1fr) 300px;
+          grid-template-areas:
+            "mode mode"
+            "legend legend"
+            "mystery day"
+            "guess leaderboard"
+            "results leaderboard"
+            "end leaderboard";
+          gap: 12px;
+        }
+        main.wrap:has(#end-panel[hidden]) {
+          grid-template-areas:
+            "mode mode"
+            "legend legend"
+            "mystery day"
+            "guess leaderboard"
+            "results leaderboard";
+        }
+        .mode-note { display: none; }
+        .legend { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+        .legend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+        .hints { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .hints li { flex-direction: column; gap: 3px; }
+      }
+
+      @media (max-width: 1023px) {
+
+        main.wrap {
+          grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+          grid-template-areas:
+            "mode mode"
+            "mystery mystery"
+            "guess leaderboard"
+            "legend leaderboard"
+            "results day"
+            "end end";
+          gap: 8px;
+        }
+        main.wrap:has(#end-panel[hidden]) {
+          grid-template-areas:
+            "mode mode"
+            "mystery mystery"
+            "guess leaderboard"
+            "legend leaderboard"
+            "results day";
+        }
+        .hero .hero-inner { flex-wrap: nowrap; align-items: flex-end; }
+        .chips { flex-direction: column; flex-wrap: nowrap; align-items: flex-end; }
+        .chip { white-space: nowrap; }
+        .hints {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-areas: "hint1 hint1" "hint2 hint3";
+        }
+        .hints li:nth-child(1) { grid-area: hint1; }
+        .hints li:nth-child(2) { grid-area: hint2; }
+        .hints li:nth-child(3) { grid-area: hint3; }
+        .hints li { flex-direction: column; gap: 2px; padding: 7px; font-size: 0.86rem; }
+        .guess-form { flex-direction: column; align-items: stretch; }
+        .combo { flex: 0 0 auto; width: 100%; }
+        .guess-form .btn { width: 100%; }
+        .day-panel .sub, .day-count { font-size: 0.8rem; }
+        .day-nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-areas: "prev next" "date today";
+        }
+        .day-nav .btn { font-size: 0.82rem; padding-inline: 3px; white-space: nowrap; }
+        .day-pick { font-size: 0; }
+        .day-pick input { font-size: 0.85rem; }
+        .day-pick { flex-direction: row; align-items: center; gap: 4px; font-size: 0.78rem; }
+        .day-pick input { width: auto; }
+        body { font-size: 0.96rem; }
+        .wrap { padding: 10px 10px 18px; }
+        .hero img { height: 112px; }
+        .hero .hero-inner { padding: 8px 10px; gap: 6px; }
+        .hero-brand { gap: 2px 7px; }
+        .marvel-mark { font-size: 1.35rem; padding: 4px 8px 1px 10px; }
+        .game-title { font-size: 1.45rem; }
+        .mcu-line { font-size: 0.55rem; letter-spacing: 0.18em; }
+        .chips { gap: 5px; justify-content: flex-start; }
+        .chip { font-size: 0.74rem; padding: 2px 7px; min-height: 1.55rem; }
+        .panel, .legend { padding: 12px; }
+        h2 { font-size: 1.25rem; }
+        .mystery-mark { width: 44px; height: 44px; font-size: 1.6rem; }
+        .guess-form { flex-wrap: nowrap; gap: 6px; }
+        .guess-form .btn { padding-inline: 14px; }
+        .tiles { gap: 5px; }
+        .tile { min-height: 50px; }
+        .tile .t-label { font-size: 0.54rem; letter-spacing: 0.05em; }
+        .tile .t-value { font-size: 0.76rem; }
+        .legend-grid { grid-template-columns: minmax(0, 1fr); }
+        .legend-row { flex-direction: row; align-items: center; gap: 6px; font-size: 0.82rem; }
+        main .lb-list { max-height: 170px; }
+      }
+
+      @media (max-width: 380px) {
+        .day-pick { font-size: 0.8rem; }
+        .day-pick input { padding-inline: 5px; }
+        .guess-name .real { display: block; margin-left: 0; }
+      }
 
       @media (prefers-reduced-motion: reduce) {
         .tile.flip, .shake { animation: none; }
+      }
+      @media (max-width: 640px) {
+        .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .guess-head { flex-wrap: wrap; }
+        main .lb-row .btn { padding-inline: 10px; }
       }
     </style>
   </head>
@@ -332,25 +498,25 @@
       </div>
       <p class="mode-note" id="mode-note">Read the three hints and name the character.</p>
 
-      <section class="panel" aria-labelledby="day-title">
+      <section class="panel day-panel" aria-labelledby="day-title">
         <h2 id="day-title">Today's Daily</h2>
         <p class="sub" id="day-sub"></p>
         <p class="day-count" id="day-count"></p>
         <div class="day-nav">
-          <button class="btn ghost" id="prev-day" type="button">&larr; Previous day</button>
-          <label class="day-pick">Jump to a day <input type="date" id="day-picker" aria-label="Pick a past day to play" /></label>
-          <button class="btn ghost" id="next-day" type="button">Next day &rarr;</button>
+          <button class="btn ghost" id="prev-day" type="button">&larr; Prev</button>
+          <label class="day-pick">Jump <input type="date" id="day-picker" aria-label="Pick a past day to play" /></label>
+          <button class="btn ghost" id="next-day" type="button">Next &rarr;</button>
           <button class="btn" id="today-btn" type="button">Today</button>
         </div>
-        <p class="archive-banner" id="archive-banner" hidden>You're playing an archive game — practice only. Results here never count toward your stats.</p>
+        <p class="archive-banner" id="archive-banner" hidden>Archive game — practice only, never counted.</p>
       </section>
 
-      <section class="panel" aria-labelledby="mystery-h">
+      <section class="panel mystery-panel" aria-labelledby="mystery-h">
         <div class="mystery-top">
           <div class="mystery-mark" id="mystery-mark" aria-hidden="true">?</div>
           <div>
             <h2 id="mystery-h">The mystery character</h2>
-            <p class="sub" id="mystery-sub">Hints unlock as you guess — Hint 1 is hard, Hint 2 narrows it down, Hint 3 is slightly obvious.</p>
+            <p class="sub" id="mystery-sub">Hint 1 is hard. Hint 2 narrows it down. Hint 3 is slightly obvious.</p>
           </div>
         </div>
         <div class="emoji-stage" id="emoji-stage" hidden>
@@ -362,7 +528,7 @@
         <div class="pips" id="pips" aria-label="Guesses used"></div>
       </section>
 
-      <section class="panel" aria-labelledby="guess-h">
+      <section class="panel guess-panel" aria-labelledby="guess-h">
         <h2 id="guess-h">Make a guess</h2>
         <form class="guess-form" id="guess-form" autocomplete="off">
           <div class="combo">
@@ -375,7 +541,7 @@
       </section>
 
       <section id="results" aria-label="Your guesses">
-        <p class="empty-note" id="empty-note">No guesses yet — your feedback tiles will land here.</p>
+        <p class="empty-note" id="empty-note">No guesses yet.</p>
       </section>
 
       <section class="panel end-panel" id="end-panel" hidden>
@@ -389,9 +555,9 @@
       <section class="legend" aria-labelledby="legend-h">
         <h2 id="legend-h">How the tiles work</h2>
         <div class="legend-grid">
-          <div class="legend-row"><span class="swatch hit"></span><span><strong>Green</strong> — correct: an exact match with the mystery character.</span></div>
-          <div class="legend-row"><span class="swatch close"></span><span><strong>Gold</strong> — close: partially correct — a neighbouring era in the same universe, same kind of species, same franchise, same family of powers, or an anti-hero next to a hero/villain.</span></div>
-          <div class="legend-row"><span class="swatch miss"></span><span><strong>Red</strong> — wrong: no match at all for that detail.</span></div>
+          <div class="legend-row"><span class="swatch hit"></span><span><strong>Green</strong> — exact match</span></div>
+          <div class="legend-row"><span class="swatch close"></span><span><strong>Gold</strong> — partially correct</span></div>
+          <div class="legend-row"><span class="swatch miss"></span><span><strong>Red</strong> — no match</span></div>
         </div>
       </section>
     </main>
@@ -1606,7 +1772,7 @@
             body.textContent = text;
           } else {
             li.className = "locked";
-            body.textContent = "Locked — unlocks after " + HINT_UNLOCK[i] + " guesses.";
+            body.textContent = "Locked · " + HINT_UNLOCK[i] + " guesses";
           }
           li.appendChild(num);
           li.appendChild(body);
@@ -1888,18 +2054,18 @@
       function pad2(n) { return (n < 10 ? "0" : "") + n; }
       function isoFor(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
       function fmtDate(d) {
-        return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+        return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
       }
 
       function renderDayBar() {
         var d = dateForDay(currentDay);
-        els.dayTitle.textContent = isDaily() ? "Today's Daily #" + currentDay : "Daily #" + currentDay + " — Archive";
+        els.dayTitle.textContent = isDaily() ? "Daily #" + currentDay : "Archive #" + currentDay;
         els.daySub.textContent = fmtDate(d) + (isDaily()
-          ? " · One mystery character for everyone today · " + MAX_GUESSES_DAILY + " guesses" +
+          ? " · " + MAX_GUESSES_DAILY + " guesses" +
             (todayNum > 1 && todayNum <= 5
-              ? " · New here? You start with " + todayNum + " days of games — the earlier days are waiting in the archive as practice"
+              ? " · Archive = practice"
               : "")
-          : " · Practice game — results here are never counted");
+          : " · Practice — never counted");
         els.prevDay.disabled = currentDay <= 1;
         els.nextDay.disabled = currentDay >= todayNum;
         els.todayBtn.disabled = isDaily();
@@ -1913,11 +2079,11 @@
       function renderModeNote() {
         var isEmoji = gameMode === "emoji";
         els.modeNote.textContent = isEmoji
-          ? "Decode the emojis and name the character — two more emojis appear after each guess, and you have " + maxGuesses() + " guesses."
-          : "Read the three hints and name the character — " + maxGuesses() + " guesses.";
+          ? "Decode the emojis — " + maxGuesses() + " guesses."
+          : "Read the hints and name the character — " + maxGuesses() + " guesses.";
         els.mysterySub.textContent = isEmoji
-          ? "No written hints here — just emojis. " + maxGuesses() + " guesses; each guess reveals two more emojis."
-          : "Hints unlock as you guess — Hint 1 is hard, Hint 2 narrows it down, Hint 3 is slightly obvious.";
+          ? "Each guess reveals two more emojis."
+          : "Hint 1 hard · Hint 2 medium · Hint 3 obvious.";
       }
 
       function tickCountdown() {
@@ -1927,7 +2093,7 @@
         var now = new Date();
         var mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
         var s = Math.max(0, Math.floor((mid - now) / 1000));
-        els.dayCount.textContent = "Next daily character in " +
+        els.dayCount.textContent = "Next in " +
           pad2(Math.floor(s / 3600)) + ":" + pad2(Math.floor((s % 3600) / 60)) + ":" + pad2(s % 60);
       }
 

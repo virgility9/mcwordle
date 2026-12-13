@@ -59,13 +59,12 @@ document.head.appendChild(style);
 const panel = document.createElement("section");
 panel.className = "panel lb-panel";
 panel.innerHTML = `
-  <h2>Today's Leaderboard</h2>
-  <p class="sub">Daily #${todayNum()} only — resets every day, yesterday's scores are erased.
-  Archive games are never recorded.</p>
+  <h2>Leaderboard</h2>
+  <p class="sub">Daily #${todayNum()} · resets daily.</p>
   <div class="lb-row">
-    <input id="lb-name" maxlength="24" placeholder="Your name for the leaderboard"
+    <input id="lb-name" maxlength="24" placeholder="Your name"
       value="${playerName().replace(/"/g, "&quot;")}" aria-label="Leaderboard name">
-    <button class="btn" id="lb-save" type="button">Save name</button>
+    <button class="btn" id="lb-save" type="button">Save</button>
   </div>
   <p class="sub" id="lb-status">Loading…</p>
   <ol class="lb-list" id="lb-list"></ol>`;
@@ -104,11 +103,11 @@ async function refresh() {
       const li = document.createElement("li");
       const result = r.won ? `${r.guesses}/5` : "X/5";
       li.innerHTML = `<span class="lb-rank">${i + 1}</span>
-        <span class="lb-name"></span><span>${result} · ${r.mode}</span>`;
+        <span class="lb-name"></span><span>${result}</span>`;
       li.querySelector(".lb-name").textContent = r.name;
       listEl.appendChild(li);
     });
-    statusEl.textContent = rows.length ? `${rows.length} player(s) today.` : "";
+    statusEl.textContent = rows.length ? `${rows.length} today.` : "";
   } catch (e) {
     statusEl.textContent = "Leaderboard unavailable right now.";
   }
